@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#635bdb">
+<title>Pequenas Aventuras</title>
+<style>
+:root{--purple:#635bdb;--pink:#ff8fa3;--ink:#263047;--bg:#fff8f2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+main{max-width:850px;margin:auto;padding:20px 15px 40px}.hero{padding:26px 22px;border-radius:24px;background:linear-gradient(135deg,#ffd46b,#ff9eae 55%,#a69cff);color:#30244b}
+.hero h1{margin:0 0 8px;font-size:clamp(28px,7vw,42px)}.hero p{margin:0;line-height:1.5}
+.card{background:#fff;border:1px solid #f0e6df;border-radius:20px;padding:20px;margin-top:18px;box-shadow:0 5px 18px #3b23400a}
+label{display:block;font-weight:700;margin:14px 0 7px}input,select,textarea{width:100%;padding:13px;border:1px solid #d8d9e3;border-radius:12px;font:inherit;background:white;color:var(--ink)}textarea{min-height:90px;resize:vertical}
+button{border:0;border-radius:12px;padding:14px 16px;font:inherit;font-weight:750;background:var(--purple);color:white;width:100%;margin-top:16px;cursor:pointer}
+button.secondary{background:#eeeaff;color:#4039a5}button:active{transform:scale(.99)}
+.output{white-space:pre-wrap;background:#f7f5ff;border-radius:14px;padding:15px;line-height:1.6;min-height:100px;margin-top:12px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:520px){.row{grid-template-columns:1fr}}
+.note{font-size:13px;color:#666e80;line-height:1.5}.footer{text-align:center;color:#7b7d89;font-size:12px;margin-top:24px}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+<h1>✨ Pequenas Aventuras</h1>
+<p>Transforme uma ideia em uma historinha infantil e um prompt para criar sua animação.</p>
+</section>
+<section class="card">
+<h2>🎬 Criar uma aventura</h2>
+<label for="idea">Qual é a ideia da história?</label>
+<input id="idea" placeholder="Ex.: um coelhinho que aprende a dividir">
+<div class="row">
+<div><label for="hero">Personagem principal</label><input id="hero" placeholder="Ex.: coelhinho Tito"></div>
+<div><label for="place">Cenário</label><select id="place"><option>floresta colorida</option><option>fazenda alegre</option><option>fundo do mar mágico</option><option>cidade encantada</option><option>espaço sideral divertido</option><option>parque infantil</option></select></div>
+</div>
+<div class="row">
+<div><label for="lesson">Mensagem positiva</label><select id="lesson"><option>amizade</option><option>compartilhar</option><option>coragem</option><option>respeito às diferenças</option><option>cuidar da natureza</option><option>trabalhar em equipe</option></select></div>
+<div><label for="duration">Duração aproximada</label><select id="duration"><option>30 segundos</option><option>1 minuto</option><option>2 minutos</option></select></div>
+</div>
+<button onclick="createStory()">Criar roteiro e prompt</button>
+<div id="story" class="output" hidden></div>
+<button class="secondary" id="copy" onclick="copyText()" hidden>Copiar roteiro e prompt</button>
+<p class="note">Esta versão cria ideias, roteiros e prompts. Ela ainda não produz o arquivo de vídeo automaticamente.</p>
+</section>
+<section class="card">
+<h3>🌈 Dica para animação infantil</h3>
+<p>Use personagens simpáticos, cores alegres, uma situação simples, uma solução positiva e um final feliz. Evite cenas assustadoras ou perigosas.</p>
+</section>
+<div class="footer">Pequenas Aventuras • Protótipo inicial</div>
+</main>
+<script>
+function createStory(){
+ const idea=document.getElementById('idea').value.trim()||'uma pequena aventura para aprender algo bom';
+ const hero=document.getElementById('hero').value.trim()||'um personagem simpático';
+ const place=document.getElementById('place').value;
+ const lesson=document.getElementById('lesson').value;
+ const duration=document.getElementById('duration').value;
+ const text=`TÍTULO: ${idea.charAt(0).toUpperCase()+idea.slice(1)}\\n\\nROTEIRO (${duration})\\nCena 1 — Apresentação: ${hero} aparece em uma ${place}, alegre e curiosa.\\nCena 2 — Desafio: ${hero} encontra uma situação que parece difícil e tenta resolvê-la.\\nCena 3 — Ajuda e descoberta: com gentileza e criatividade, ${hero} encontra uma solução e aprende sobre ${lesson}.\\nCena 4 — Final feliz: os amigos comemoram, e a história termina com uma mensagem positiva sobre ${lesson}.\\n\\nPROMPT PARA GERADOR DE ANIMAÇÃO\\nCrie uma animação infantil curta de ${duration}, baseada nesta ideia: “${idea}”. Personagem principal: ${hero}. Cenário: ${place}. Tema positivo: ${lesson}. Estilo de animação 3D infantil original, visual colorido e acolhedor, expressões amigáveis, movimentos suaves, narração simples em português brasileiro, começo claro, pequeno desafio, solução positiva e final feliz. Sem violência, sem sustos, sem marcas famosas e sem texto escrito na imagem.`;
+ const out=document.getElementById('story');out.textContent=text;out.hidden=false;document.getElementById('copy').hidden=false;
+}
+async function copyText(){try{await navigator.clipboard.writeText(document.getElementById('story').textContent);document.getElementById('copy').textContent='Copiado!';}catch(e){alert('Selecione o texto do roteiro e copie manualmente.');}}
+</script>
+</body>
+</html>
